@@ -1,0 +1,45 @@
+:root {
+  /*palette: vga*/
+  --ansi-0: #000000;
+  --ansi-1: #aa0000;
+  --ansi-2: #00aa00;
+  --ansi-3: #aa5500;
+  --ansi-4: #0000aa;
+  --ansi-5: #aa00aa;
+  --ansi-6: #00aaaa;
+  --ansi-7: #aaaaaa;
+  --ansi-8: #555555;
+  --ansi-9: #ff5555;
+  --ansi-10: #55ff55;
+  --ansi-11: #ffff55;
+  --ansi-12: #5555ff;
+  --ansi-13: #ff55ff;
+  --ansi-14: #55ffff;
+  --ansi-15: #ffffff;
+
+  /*terminal roles*/
+  --term-bg: var(--ansi-0);
+  --term-fg: var(--ansi-7);
+  --term-strong: var(--ansi-15);
+  --term-muted: #808080;
+  --term-selection-bg: var(--ansi-4);
+  --term-selection-fg: var(--ansi-15);
+  --term-cursor: var(--ansi-7);
+
+  /*semantic roles*/
+  --text-default: var(--term-fg);
+  --text-strong: var(--term-strong);
+  --text-muted: var(--term-muted);
+  --text-link: var(--ansi-14);
+  --border-default: var(--ansi-8);
+  --border-focus: var(--ansi-10);
+  --bg-default: var(--term-bg);
+  --selection-bg: var(--term-selection-bg);
+  --selection-fg: var(--term-selection-fg);
+  --category-job: var(--ansi-11);
+  --category-edu: var(--ansi-13);
+  --status-stable: var(--ansi-10);
+  --status-wip: var(--ansi-11);
+  --status-archived: var(--term-muted);
+  --timeline-planned: var(--term-muted);
+}
