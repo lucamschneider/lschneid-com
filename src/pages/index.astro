@@ -1,5 +1,8 @@
 ---
+import "../styles/tokens.css";
+import "../styles/global.css";
 import { Font } from "astro:assets";
+import Pane from "../components/Pane.astro";
 ---
 
 <html lang="en">
@@ -15,66 +18,17 @@ import { Font } from "astro:assets";
 		<title>lschneid.com: under construction</title>
 	</head>
 	<body>
-    <main>
-      <h1>lschneid.com</h1>
-      <p><span class="prompt">$</span> status </p>
-      <p class="reply">site under construction come back soon</p>
-      <p>
-        <span class="prompt">$ </span>
-        <span class="cursor" aria-hidden="true">█</span>
-      </p>
-    </main>
+    <div style="display: grid; gap: 1lh; width: 34ch; padding: 1lh;">
+      <Pane title="whoami" index={1} focused>
+        <p>Luca Schneider</p>
+        <p>cs student, leipzig</p>
+      </Pane>
+      <Pane title="career" index={2}>
+        <ul role= "list">
+          <li>ipoque</li>
+          <li>envia TEL</li>
+        </ul>
+      </Pane>
+    </div>
 	</body>
 </html>
-
-<style>
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-
-  h1 {
-    border-bottom: 2px solid var(--tn-comment);
-    font-size: 1em;
-    padding-bottom: 0.5em;
-  }
-
-  .prompt {
-    color: var(--tn-green);
-  }
-  .reply::before {
-    content: "╰ ";
-    color: var(--tn-comment);
-  }
-  .cursor {
-    animation: blink 1s steps(1) infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .cursor{
-      animation: none;
-    }
-  }
-</style>
-
-<style is:global>
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
-
-  :root {
-    --tn-bg: #1a1b26;
-    --tn-fg: #c0caf5;
-    --tn-green: #9ece6a;
-    --tn-comment: #565f89;
-  }
-  body {
-    background-color: var(--tn-bg);
-    color: var(--tn-fg);
-    font-family: var(--font-mono);
-    margin: 0;
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    padding-inline: 2ch;
-  }
-</style>

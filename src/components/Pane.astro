@@ -1,0 +1,49 @@
+---
+interface Props {
+	title: string;
+	index?: number;
+	focused?: boolean;
+}
+
+const { title, index, focused = false } = Astro.props;
+---
+
+<section class="pane" data-focused={focused || undefined}>
+  <h2 class="title">
+    {index !== undefined && (
+      <span aria-hidden="true">[{index}]<span class="rule">─</span></span>
+    )}{title}
+  </h2>
+  <div class= "body">
+    <slot/>
+  </div>
+</section>
+
+<style>
+  .pane{
+    --pane-border: var(--border-default);
+    position: relative;
+    border: 2px solid var(--pane-border);
+    border-radius: 0.5ch;
+  }
+  .pane[data-focused]{
+    --pane-border: var(--border-focus);
+  }
+  .title{
+    position: absolute;
+    top: 0;
+    left: 1ch;
+    translate: 0 -50%;
+    padding-inline: 0.5ch;
+    background: var(--bg-default);
+  }
+  .pane[data-focused] .title{
+    color: var(--border-focus);
+  }
+  .rule {
+    color: var(--pane-border);
+  }
+  .body{
+    padding: 0.5lh 1ch;
+  }
+</style>
