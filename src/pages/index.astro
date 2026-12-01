@@ -1,8 +1,10 @@
 ---
+import { Font } from "astro:assets";
 ---
 
 <html lang="en">
 	<head>
+    <Font cssVariable="--font-mono" preload/>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
@@ -68,7 +70,7 @@
   body {
     background-color: var(--tn-bg);
     color: var(--tn-fg);
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     margin: 0;
     min-height: 100svh;
     display: grid;
