@@ -8,7 +8,7 @@ import Base from "../layouts/Base.astro";
       <Pane title="whoami" index={1} focused>
       <p class="name">Luca M. Schneider</p>
       <p>systems &amp; networks</p>
-      <dl class="facts">
+      <dl class="kv facts">
         <dt>study</dt>
         <dd>M.Sc. CS @ Uni Leipzig</dd>
         <dt>degree</dt>
@@ -39,10 +39,34 @@ import Base from "../layouts/Base.astro";
       </ul>
       </Pane>
       <Pane title="projects" index={3}>
-        <p>cash</p>
+        <ul role="list" class="projects">
+          <li data-status="stable">
+            <span>cash</span>
+            <span class="visually-hidden">(stable)</span>
+            <span class="lang">C</span>
+          </li>
+          <li data-status="wip">
+            <span>lschneid-com</span>
+            <span class="visually-hidden">(work in progess)</span>
+          <span class="lang"><abbr title="TypeScript">TS</abbr></span>
+          </li>
+        </ul>
       </Pane>
       <Pane title="contact" index={4}>
-        <p>mail</p>
+        <dl class="kv">
+          <dt>github</dt>
+          <dd>
+            <a class="external" href="https://github.com/lucamschneider">lucamschneider</a>
+          </dd>
+          <dt>linkedin</dt>
+          <dd>
+            <a class="external" href="https://www.linkedin.com/in/lucamarlonschneider">lucamarlonschneider</a>
+          </dd>
+          <dt>mail</dt>
+          <dd>
+            <a href="mailto:contact@lschneid.com">contact@lschneid.com</a>
+          </dd>
+        </dl>
       </Pane>
   </Fragment>
   <Pane title="whoami">
@@ -51,20 +75,40 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <style>
+  /*hide visually*/
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  /*key-value list*/
+  .kv {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 2ch;
+  }
+  .kv dt {
+    color: var(--text-muted);
+  }
+  .kv a {
+    text-decoration: none;
+  }
+  .kv a:hover,
+  .kv:focus-visible{
+    text-decoration: underline;
+  }
   /*whoami*/
   .name {
     color: var(--text-strong);
   }
-
   .facts {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 2ch;
     margin-top: 1lh;
-  }
-
-  .facts dt {
-    color: var(--text-muted);
   }
   /*career*/
   .tree ul > li::before{
@@ -85,6 +129,34 @@ import Base from "../layouts/Base.astro";
   .period{
     display: inline-block;
     min-width: 8ch;
+    color: var(--text-muted);
+  }
+  /*projects*/
+  .projects li {
+    display: grid;
+    grid-template-columns: 2ch 1fr auto;
+  }
+  .projects li::before {
+    content: "●";
+    content: "●" / "";
+    color: var(--status-color);
+  }
+  .projects li[data-status="stable"] {
+    --status-color: var(--status-stable);
+  }
+  .projects li[data-status="wip"] {
+    --status-color: var(--status-wip);
+  }
+  .projects li[data-status="archived"] {
+    --status-color: var(--status-archived);
+  }
+  .lang {
+    color: var(--text-muted);
+  }
+  /*contact*/
+  .external::after {
+    content: " ↗";
+    content: " ↗" / ", external site";
     color: var(--text-muted);
   }
 </style>

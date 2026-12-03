@@ -46,7 +46,7 @@ const {
 <style>
 	.tui {
 		display: grid;
-		grid-template-columns: 34ch minmax(0, 1fr);
+		grid-template-columns: 40ch minmax(0, 1fr);
 		grid-template-rows: minmax(0, 1fr) auto;
 		grid-template-areas:
 			"sidebar detail"
@@ -60,7 +60,7 @@ const {
 	.sidebar {
 		grid-area: sidebar;
     display: grid;
-    grid-template-rows: 144fr 257fr 304 80fr; /* values from figma */
+    grid-template-rows: auto 257fr 304fr auto; /* values from figma */
     row-gap: 0.5lh;
     min-height:0;
 	}
