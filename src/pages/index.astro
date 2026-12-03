@@ -6,10 +6,37 @@ import Base from "../layouts/Base.astro";
 <Base title="lschneid.com: under construciton">
   <Fragment slot="sidebar">
       <Pane title="whoami" index={1} focused>
-        <p>Luca Schneider</p>
+      <p class="name">Luca M. Schneider</p>
+      <p>systems &amp; networks</p>
+      <dl class="facts">
+        <dt>study</dt>
+        <dd>M.Sc. CS @ Uni Leipzig</dd>
+        <dt>degree</dt>
+        <dd>B.Sc. CS @ HTWK Leipzig</dd>
+        <dt>work</dt>
+        <dd>NOC @ envia TEL</dd>
+        <dt>base</dt>
+        <dd>Leipzig, DE</dd>
+      </dl>
       </Pane>
       <Pane title="career" index={2}>
-        <p>ipoque</p>
+      <ul role="list" class="tree">
+        <li>
+          <span class="group job">jobs/</span>
+          <ul role="list">
+            <li><span class="period">2027-now</span> ipoque</li>
+            <li><span class="period">2026-27</span> envia TEL</li>
+            <li><span class="period">2025-26</span> CHECK24</li>
+          </ul>
+        </li>
+        <li>
+          <span class="group edu">edu/</span>
+          <ul role="list">
+            <li><span class="period">2026-28</span> ipoque</li>
+            <li><span class="period">2023-26</span> envia TEL</li>
+          </ul>
+        </li>
+      </ul>
       </Pane>
       <Pane title="projects" index={3}>
         <p>cash</p>
@@ -22,3 +49,42 @@ import Base from "../layouts/Base.astro";
     <p>details</p>
   </Pane>
 </Base>
+
+<style>
+  /*whoami*/
+  .name {
+    color: var(--text-strong);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 2ch;
+    margin-top: 1lh;
+  }
+
+  .facts dt {
+    color: var(--text-muted);
+  }
+  /*career*/
+  .tree ul > li::before{
+    content: "├─ ";
+    content: "├─ " / "";
+    color: var(--border-default);
+  }
+  .tree ul > li:last-child::before{
+    content: "└─ ";
+    content: "└─ " / "";
+  }
+  .job{
+    color: var(--category-job);
+  }
+  .edu{
+    color: var(--category-edu);
+  }
+  .period{
+    display: inline-block;
+    min-width: 8ch;
+    color: var(--text-muted);
+  }
+</style>

@@ -53,14 +53,15 @@ const {
 			"status  status";
 		column-gap: 1ch;
 		height: 100dvh;
-		padding: 0.5lh 1ch 0;
+    row-gap: 0.25lh;
+		padding: 0.5lh 1ch;
 	}
 
 	.sidebar {
 		grid-area: sidebar;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5lh;
+    display: grid;
+    grid-template-rows: 144fr 257fr 304 80fr; /* values from figma */
+    row-gap: 0.5lh;
     min-height:0;
 	}
 
@@ -74,6 +75,7 @@ const {
 		grid-area: status;
     display: flex;
     justify-content: space-between;
+    padding-inline: 2ch;
     color: var(--text-muted);
 	}
 </style>
