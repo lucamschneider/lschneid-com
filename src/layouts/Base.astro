@@ -28,7 +28,52 @@ const {
         <Font cssVariable="--font-mono" preload />
   </head>
   <body>
-    <slot/>
+    <div class="tui">
+      <div class="sidebar">
+        <slot name="sidebar"/>
+      </div>
+      <main class="detail">
+        <slot/>
+      </main>
+      <footer class="status">
+        <span>[j/k] move [1-4] panel [?] help</span>
+        <span>impressum vga</span>
+      </footer>
+    </div>
   </body>
 </html>
 
+<style>
+	.tui {
+		display: grid;
+		grid-template-columns: 34ch minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) auto;
+		grid-template-areas:
+			"sidebar detail"
+			"status  status";
+		column-gap: 1ch;
+		height: 100dvh;
+		padding: 0.5lh 1ch 0;
+	}
+
+	.sidebar {
+		grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5lh;
+    min-height:0;
+	}
+
+	.detail {
+		grid-area: detail;
+    display: grid;
+    min-height: 0;
+	}
+
+	.status {
+		grid-area: status;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+	}
+</style>

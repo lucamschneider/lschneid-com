@@ -1,22 +1,24 @@
 ---
-import "../styles/tokens.css";
-import "../styles/global.css";
-import { Font } from "astro:assets";
 import Pane from "../components/Pane.astro";
 import Base from "../layouts/Base.astro";
 ---
 
 <Base title="lschneid.com: under construciton">
-    <div style="display: grid; gap: 1lh; width: 34ch; padding: 1lh;">
+  <Fragment slot="sidebar">
       <Pane title="whoami" index={1} focused>
         <p>Luca Schneider</p>
-        <p>cs student, leipzig</p>
       </Pane>
       <Pane title="career" index={2}>
-        <ul role= "list">
-          <li>ipoque</li>
-          <li>envia TEL</li>
-        </ul>
+        <p>ipoque</p>
       </Pane>
-    </div>
+      <Pane title="projects" index={3}>
+        <p>cash</p>
+      </Pane>
+      <Pane title="contact" index={4}>
+        <p>mail</p>
+      </Pane>
+  </Fragment>
+  <Pane title="whoami">
+    <p>details</p>
+  </Pane>
 </Base>
