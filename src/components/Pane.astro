@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { title, index, focused = false } = Astro.props;
-const id = `pane-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const id = index !== undefined ? `pane-${index}` : "pane-detail";
 ---
 
 <section class="pane" aria-labelledby={id} data-focused={focused || undefined}>
