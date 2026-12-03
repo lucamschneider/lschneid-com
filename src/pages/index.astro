@@ -3,21 +3,10 @@ import "../styles/tokens.css";
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import Pane from "../components/Pane.astro";
+import Base from "../layouts/Base.astro";
 ---
 
-<html lang="en">
-	<head>
-    <Font cssVariable="--font-mono" preload/>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-    <meta name="description" content="portfolio website showcasing degrees, university projects, jobs and professional experiences and personal passion projects"/> 
-    <meta name="robots" content="noindex"/>
-		<title>lschneid.com: under construction</title>
-	</head>
-	<body>
+<Base title="lschneid.com: under construciton">
     <div style="display: grid; gap: 1lh; width: 34ch; padding: 1lh;">
       <Pane title="whoami" index={1} focused>
         <p>Luca Schneider</p>
@@ -30,5 +19,4 @@ import Pane from "../components/Pane.astro";
         </ul>
       </Pane>
     </div>
-	</body>
-</html>
+</Base>
