@@ -1,7 +1,7 @@
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 /*remove browsers default spacing*/
@@ -19,27 +19,27 @@ figure,
 blockquote,
 dl,
 dd {
-  margin: 0;
+	margin: 0;
 }
 
 /*one fixed font size*/
 html {
-  color-scheme: dark;
-  -webkit-text-size-adjust: none;
-  text-size-adjust: none;
+	color-scheme: dark;
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
 }
 
 body {
-  min-height: 100dvh;
-  font-family: var(--font-mono);
-  line-height: 1.2;
-  background: var(--bg-default);
-  color: var(--text-default);
-  /* no ligatures: -> == != stay separate characters,
+	min-height: 100dvh;
+	font-family: var(--font-mono);
+	line-height: 1.2;
+	background: var(--bg-default);
+	color: var(--text-default);
+	/* no ligatures: -> == != stay separate characters,
 	   so columns always line up */
-  font-variant-ligatures: none;
-  /* never fake bold/italic if a variant is missing */
-  font-synthesis: none;
+	font-variant-ligatures: none;
+	/* never fake bold/italic if a variant is missing */
+	font-synthesis: none;
 }
 
 /*like in a terminal, there are no different sizes*/
@@ -49,16 +49,16 @@ h3,
 h4,
 h5,
 h6 {
-  font-size: inherit;
-  font-weight: inherit;
-  color: var(--text-strong);
+	font-size: inherit;
+	font-weight: inherit;
+	color: var(--text-strong);
 }
 
 /*lists dont get bullets*/
 ul[role="list"],
 ol[role="list"] {
-  list-style: none;
-  padding: 0;
+	list-style: none;
+	padding: 0;
 }
 
 /*everything inherits the same font*/
@@ -66,46 +66,45 @@ button,
 input,
 textarea,
 select {
-  font: inherit;
-  color: inherit;
+	font: inherit;
+	color: inherit;
 }
 
 /*images cant overflow their container*/
 img,
 svg,
 video {
-  display: block;
-  max-width: 100%;
-  height: auto;
+	display: block;
+	max-width: 100%;
+	height: auto;
 }
 
 /*links, selection and focus is themed*/
 a {
-  color: var(--text-link);
+	color: var(--text-link);
 }
 
 ::selection {
-  background: var(--selection-bg);
-  color: var(--selection-fg);
+	background: var(--selection-bg);
+	color: var(--selection-fg);
 }
 
 :focus-visible {
-  outline: 1px solid var(--border-focus);
-  outline-offset: 1px;
+	outline: 1px solid var(--border-focus);
+	outline-offset: 1px;
 }
 
 /*respect reduced motion everywhere*/
 @media (prefers-reduced-motion: reduce) {
+	/* biome-ignore-start lint/complexity/noImportantStyles: must override all component animations regardless of specificity */
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 
-  /* biome-ignore-start lint/complexity/noImportantStyles: must override all component animations regardless of specificity */
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  /* biome-ignore-end lint/complexity/noImportantStyles: end of reduced-motion override */
+	/* biome-ignore-end lint/complexity/noImportantStyles: end of reduced-motion override */
 }

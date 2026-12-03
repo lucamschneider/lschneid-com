@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
 import Pane from "../components/Pane.astro";
 import Base from "../layouts/Base.astro";
 ---
@@ -70,7 +72,28 @@ import Base from "../layouts/Base.astro";
       </Pane>
   </Fragment>
   <Pane title="whoami">
-    <p>details</p>
+    <div class="neofetch">
+      <Image class="portrait" src={portrait} alt="Portrait of Luca Schneider" width={220} densities={[1,2]} loading="eager" fetchpriority="high"/>
+      <div>
+        <p class="name">lschneid@web</p>
+        <p class="separator" aria-hidden="true">------------</p>
+        <dl class="kv">
+          <dt>name</dt>
+          <dd>Luca M. Schneider</dd>
+          <dt>role</dt>
+          <dd>M.Sc. student, NOC @ envia TEL</dd>
+          <dt>focus</dt>
+          <dd>systems programming, networks</dd>
+          <dt>langs</dt>
+          <dd>C, Go, Python</dd>
+        </dl>
+        <div class="palette" aria-hidden="true">
+          {Array.from({ length: 16 }, (_, i) => (
+            <span style={`--swatch: var(--ansi-${i})`}></span>
+          ))}
+        </div>
+      </div>
+    </div>
   </Pane>
 </Base>
 
@@ -158,5 +181,30 @@ import Base from "../layouts/Base.astro";
     content: " ↗";
     content: " ↗" / ", external site";
     color: var(--text-muted);
+  }
+  /*detail: whoami: neofetch*/
+  .neofetch {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 3ch;
+    align-items: start;
+  }
+  .portrait {
+    width: 22ch;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+  }
+  .separator {
+    color: var(--text-muted);
+  }
+  .palette {
+	display: grid;
+	grid-template-columns: repeat(8, 3ch);
+	grid-auto-rows: 1lh;
+	margin-top: 1lh;
+  }
+  .palette span {
+    background: var(--swatch);
   }
 </style>
