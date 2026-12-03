@@ -34,8 +34,8 @@ import Base from "../layouts/Base.astro";
         <li>
           <span class="group edu">edu/</span>
           <ul role="list">
-            <li><span class="period">2026-28</span> ipoque</li>
-            <li><span class="period">2023-26</span> envia TEL</li>
+            <li><span class="period">2026-28</span> M.Sc. Uni Leipzig</li>
+            <li><span class="period">2023-26</span> B.Sc. HTWK Leipzig</li>
           </ul>
         </li>
       </ul>
@@ -94,6 +94,55 @@ import Base from "../layouts/Base.astro";
         </div>
       </div>
     </div>
+    <section class="block">
+      <h3>about</h3>
+      <div class="prose">
+        <p>
+          I'm a computer science student from Leipzig, currently in the first
+          semester of my master's.
+        </p>
+        <p>
+          Alongside my studies I work as a working student in software
+          development at envia TEL. There I mostly build software for
+          monitoring, automating and securing network traffic in critical
+          infrastructure (KRITIS), with the goal of cutting down CVE response
+          times and making networks more secure overall.
+        </p>
+        <p>
+          With my personal projects I try to go broad: I'm constantly working on
+          getting better at building software and picking up new tech.
+        </p>
+      </div>
+    </section>
+    <section class="block">
+      <h3>skills</h3>
+      <dl class="kv">
+        <dt>programming</dt>
+        <dd>C, Go, Python (also C++, Java, TypeScript, Perl)</dd>
+        <dt>network</dt>
+        <dd>IP routing, traffic engineering (L3), Cisco, DPI</dd>
+        <dt>ml</dt>
+        <dd>scikit-learn, pandas, NumPy</dd>
+        <dt>infra</dt>
+        <dd>Linux, Docker, Kubernetes, Ansible, CI/CD</dd>
+        <dt>languages</dt>
+        <dd>German (native), English (C1), Russian (A2)</dd>
+      </dl>
+    </section>
+    <section class="block">
+      <div class="block-head">
+        <h3>now</h3>
+        <p class="updated">
+          <span class="visually-hidden">updated</span>
+          <time datetime="2026-11">nov 2026</time>
+        </p>
+      </div>
+      <ul role="list" class="dashes">
+        <li>M.Sc. at Uni Leipzig</li>
+        <li>working student at envia TEL</li>
+        <li>starting at ipoque in 2027</li>
+      </ul>
+    </section>
   </Pane>
 </Base>
 
@@ -155,6 +204,9 @@ import Base from "../layouts/Base.astro";
     color: var(--text-muted);
   }
   /*projects*/
+  abbr {
+    text-decoration: none;
+  }
   .projects li {
     display: grid;
     grid-template-columns: 2ch 1fr auto;
@@ -206,5 +258,34 @@ import Base from "../layouts/Base.astro";
   }
   .palette span {
     background: var(--swatch);
+  }
+  /*detail: whoami: sections*/
+  .block {
+	  margin-top: 1lh;
+  }
+  .block h3 {
+    width: fit-content;
+    margin-bottom: 0.5lh;
+    border-bottom: 1px solid var(--border-default);
+  }
+  .block-head {
+	  display: flex;
+	  justify-content: space-between;
+	  align-items: baseline;
+	  max-width: 72ch;
+  }
+  .updated {
+    color: var(--text-muted);
+  }
+  .prose {
+    max-width: 72ch;
+  }
+  .prose p + p {
+    margin-top: 1lh;
+  }
+  .dashes li::before {
+    content: "- ";
+    content: "- " / "";
+    color: var(--text-muted);
   }
 </style>
