@@ -1,7 +1,7 @@
 export const ui = {
 	keymap: [
 		{ key: "j/k", label: "move" },
-		{ key: "1-4", label: "panel" },
+		{ key: "1-3", label: "panel" },
 		{ key: "?", label: "help" },
 	],
 	theme: "theme",

@@ -23,7 +23,7 @@ const projects = (await getCollection("projects")).sort(
 );
 
 interface Props {
-	focus?: 1 | 2 | 3 | 4;
+	focus?: 1 | 2 | 3;
 	current?: string;
 }
 const { focus = 1, current } = Astro.props;
@@ -99,7 +99,7 @@ const { focus = 1, current } = Astro.props;
           ))}
         </ul>
       </Pane>
-      <Pane title="contact" index={4} focused={focus === 4}>
+      <Pane title="contact" id="pane-contact">
         <dl class="kv">
           <dt>github</dt>
           <dd>

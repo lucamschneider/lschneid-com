@@ -3,10 +3,12 @@ interface Props {
 	title: string;
 	index?: number;
 	focused?: boolean;
+	/** explicit id for panes without a number (e.g. contact) */
+	id?: string;
 }
 
-const { title, index, focused = false } = Astro.props;
-const id = index !== undefined ? `pane-${index}` : "pane-detail";
+const { title, index, focused = false, id: customId } = Astro.props;
+const id = customId ?? (index !== undefined ? `pane-${index}` : "pane-detail");
 ---
 
 <section class="pane" aria-labelledby={id} data-focused={focused || undefined}>
