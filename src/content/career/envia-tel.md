@@ -1,16 +1,17 @@
 ---
 kind: job
 name: envia TEL
-parent: envia TEL GmbH, Network Operations Center
+company: envia TEL GmbH, Network Operations Center
 place: Taucha / Leipzig
 start: 2026-03
-end: 2027-01
+end: 2027
 roles:
   - title: working student, software development
     start: 2026-06
   - title: mandatory internship
     start: 2026-03
     end: 2026-06
+stack: [Go, Python, Cisco, CI/CD]
 ---
 
 - full-stack tooling (Go, Python) for monitoring, configuration and update

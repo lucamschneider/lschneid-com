@@ -6,7 +6,7 @@ import Pane from "./Pane.astro";
 type CareerEntry = CollectionEntry<"career">;
 
 const newestFirst = (a: CareerEntry, b: CareerEntry) =>
-	b.data.start.getTime() - a.data.start.getTime();
+	b.data.start.date.getTime() - a.data.start.date.getTime();
 
 const career = await getCollection("career");
 const jobs = career

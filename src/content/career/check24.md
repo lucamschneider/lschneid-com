@@ -1,7 +1,7 @@
 ---
 kind: job
 name: CHECK24
-parent: CHECK24 Vergleichsportal GmbH
+company: CHECK24 Vergleichsportal GmbH
 place: Leipzig
 start: 2025-04
 end: 2026-03
@@ -9,6 +9,7 @@ roles:
   - title: project intern
     start: 2025-04
     end: 2026-03
+stack: [Go, Playwright, OpenAI API, GitLab CI]
 ---
 
 In an interdisciplinary Scrum team we built a system that generates frontend

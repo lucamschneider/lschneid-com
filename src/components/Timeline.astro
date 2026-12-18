@@ -1,0 +1,122 @@
+---
+/**
+ * Year axis with a bar for one career entry, like the Figma career pages:
+ * the part up to the build date is "done" (category colour),
+ * the part after it is "planned" (grey).
+ * Purely visual (aria-hidden): the period is also written out as text.
+ */
+import type { YearMonth } from "../content.config";
+import { ui } from "../i18n/en";
+
+interface Props {
+	kind: "job" | "edu";
+	start: YearMonth;
+	end?: YearMonth;
+	/** first year on the axis */
+	fromYear: number;
+	/** number of years on the axis */
+	years: number;
+}
+
+const { kind, start, end, fromYear, years } = Astro.props;
+
+// everything is counted in months from January of fromYear
+const total = years * 12;
+const clamp = (n: number) => Math.min(Math.max(n, 0), total);
+const monthIndex = (date: Date) =>
+	(date.getUTCFullYear() - fromYear) * 12 + date.getUTCMonth();
+
+const from = clamp(monthIndex(start.date));
+const to = end ? clamp(monthIndex(end.date) + 1) : total; // ongoing: to the end
+const now = clamp(monthIndex(new Date()));
+
+const done = { from, to: Math.min(to, now) };
+const planned = { from: Math.max(from, now), to };
+// grid lines are 1-based: month 0 starts at line 1
+const column = (part: { from: number; to: number }) =>
+	`grid-column: ${part.from + 1} / ${part.to + 1}`;
+
+const labels = Array.from({ length: years }, (_, i) => fromYear + i);
+---
+
+<div
+	class="timeline"
+	aria-hidden="true"
+	data-kind={kind}
+	style={`--years: ${years}; --months: ${total}`}
+>
+	<div class="years">{labels.map((year) => <span>{year}</span>)}</div>
+	<div class="track">
+		{done.to > done.from && <span class="bar done" style={column(done)} />}
+		{planned.to > planned.from && (
+			<span class="bar planned" style={column(planned)} />
+		)}
+	</div>
+	<p class="legend">
+		<span><span class="done">█</span> {ui.career.done}</span>
+		<span><span class="planned">█</span> {ui.career.planned}</span>
+	</p>
+</div>
+
+<style>
+	.timeline {
+		--year: 10ch;
+		--done: var(--category-job);
+		margin-top: 1lh;
+		color: var(--text-muted);
+	}
+
+	.timeline[data-kind="edu"] {
+		--done: var(--category-edu);
+	}
+
+	.years,
+	.track {
+		display: grid;
+		width: calc(var(--years) * var(--year));
+	}
+
+	.years {
+		grid-template-columns: repeat(var(--years), 1fr);
+	}
+
+	/* dotted axis: one small dot every half character, centred vertically */
+	.track {
+		grid-template-columns: repeat(var(--months), 1fr);
+		height: 1lh;
+		background-image: radial-gradient(
+			circle,
+			var(--border-default) 1px,
+			transparent 1.5px
+		);
+		background-size: 0.5ch 1lh;
+	}
+
+	.bar {
+		grid-row: 1;
+	}
+
+	.bar.done,
+	.legend .done {
+		background: var(--done);
+		color: var(--done);
+	}
+
+	.bar.planned,
+	.legend .planned {
+		background: var(--timeline-planned);
+		color: var(--timeline-planned);
+	}
+
+	/* the legend uses the block character itself, so no background there */
+	.legend .done,
+	.legend .planned {
+		background: none;
+	}
+
+	.legend {
+		display: flex;
+		gap: 3ch;
+		margin-top: 1lh;
+	}
+</style>

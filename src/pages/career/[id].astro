@@ -2,24 +2,40 @@
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import Pane from "../../components/Pane.astro";
 import Sidebar from "../../components/Sidebar.astro";
+import Timeline from "../../components/Timeline.astro";
+import { ui } from "../../i18n/en";
 import Base from "../../layouts/Base.astro";
-import { formatRange } from "../../lib/format";
+import { formatRange, isFuture } from "../../lib/format";
 
 // one page per career entry: /career/<file name>
 export async function getStaticPaths() {
 	const career = await getCollection("career");
+
+	// shared timeline axis: from the earliest start to the latest end
+	const yearsOf = career.flatMap(({ data }) => [
+		data.start.date.getUTCFullYear(),
+		(data.end ?? data.start).date.getUTCFullYear(),
+	]);
+	const fromYear = Math.min(...yearsOf);
+	const years = Math.max(...yearsOf) - fromYear + 1;
+
 	return career.map((entry) => ({
 		params: { id: entry.id },
-		props: { entry },
+		props: { entry, fromYear, years },
 	}));
 }
 
 interface Props {
 	entry: CollectionEntry<"career">;
+	fromYear: number;
+	years: number;
 }
 
-const { entry } = Astro.props;
-const { kind, name, parent, place, start, end, roles } = entry.data;
+const { entry, fromYear, years } = Astro.props;
+const { kind, name, place, start, end, company, roles, stack } = entry.data;
+const { degree, focus, thesis } = entry.data;
+const bodyTitle = entry.data.bodyTitle ?? ui.career.bodyTitle[kind];
+const t = ui.career;
 const { Content } = await render(entry);
 ---
 
@@ -27,23 +43,51 @@ const { Content } = await render(entry);
 	<Sidebar slot="sidebar" focus={2} current={entry.id} />
 
 	<Pane title={`${kind === "job" ? "jobs" : "edu"}/${entry.id}`}>
-		<p class="name">{name}</p>
+		<p class="name entry-name">{name}</p>
+
+		<Timeline
+			kind={kind}
+			start={start}
+			end={end}
+			fromYear={fromYear}
+			years={years}
+		/>
+
 		<dl class="kv facts">
-			{parent && (
+			{company && (
 				<>
-					<dt>company</dt>
-					<dd>{parent}</dd>
+					<dt>{t.company}</dt>
+					<dd>{company}</dd>
 				</>
 			)}
-			<dt>place</dt>
-			<dd>{place}</dd>
-			<dt>period</dt>
-			<dd>{formatRange(start, end)}</dd>
+			{degree && (
+				<>
+					<dt>{t.degree}</dt>
+					<dd>{degree}</dd>
+				</>
+			)}
+			{kind === "job" && (
+				<>
+					<dt>{t.place}</dt>
+					<dd>{place}</dd>
+				</>
+			)}
+			<dt>{t.period}</dt>
+			<dd>
+				{formatRange(start, end)}
+				{end && isFuture(end) && <span class="muted">({t.expected})</span>}
+			</dd>
+			{focus && (
+				<>
+					<dt>{t.focus}</dt>
+					<dd>{focus}</dd>
+				</>
+			)}
 		</dl>
 
 		{roles && (
 			<section class="block">
-				<h3>roles</h3>
+				<h3>{t.roles}</h3>
 				<dl class="kv">
 					{roles.map((role) => (
 						<>
@@ -55,17 +99,60 @@ const { Content } = await render(entry);
 			</section>
 		)}
 
+		{thesis && (
+			<section class="block">
+				<h3>{t.thesis}</h3>
+				<div class="prose">
+					<p class="name">{thesis.title}</p>
+					{thesis.grade && (
+						<dl class="kv">
+							<dt>{t.grade}</dt>
+							<dd>{thesis.grade}</dd>
+						</dl>
+					)}
+					{thesis.summary && <p>{thesis.summary}</p>}
+				</div>
+			</section>
+		)}
+
 		<section class="block">
-			<h3>{kind === "job" ? "what I did" : "notes"}</h3>
+			<h3>{bodyTitle}</h3>
 			<div class="prose">
 				<Content />
 			</div>
 		</section>
+
+		{stack && (
+			<dl class="kv stack">
+				<dt>{t.stack}</dt>
+				<dd>
+					<ul role="list">{stack.map((item) => <li>{item}</li>)}</ul>
+				</dd>
+			</dl>
+		)}
 	</Pane>
 </Base>
 
 <style>
-	.facts {
+	/* entry name with the same short rule as the section headings */
+	.entry-name {
+		width: fit-content;
+		border-bottom: 1px solid var(--border-default);
+	}
+
+	.facts,
+	.stack {
 		margin-top: 1lh;
+	}
+
+	.muted {
+		margin-left: 1ch;
+		color: var(--text-muted);
+	}
+
+	.stack ul {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 2ch;
 	}
 </style>
