@@ -6,4 +6,5 @@ export const ui = {
 	],
 	theme: "theme",
 	updated: "updated",
+  now: "now"
 } as const;

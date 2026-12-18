@@ -4,6 +4,16 @@ import portrait from "../assets/portrait.jpg";
 import Pane from "../components/Pane.astro";
 import { ui } from "../i18n/en.ts";
 import Base from "../layouts/Base.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { formatPeriod } from "../lib/format";
+
+type CareerEntry = CollectionEntry<"career">;
+
+const newestFirst = (a: CareerEntry, b: CareerEntry) => b.data.start.getTime() - a.data.start.getTime();
+
+const career = await getCollection("career");
+const jobs = career.filter((entry) => entry.data.kind === "job").sort(newestFirst);
+const edu = career.filter((entry) => entry.data.kind === "edu").sort(newestFirst);
 ---
 
 <Base title="lschneid.com: under construciton">
@@ -27,16 +37,21 @@ import Base from "../layouts/Base.astro";
         <li>
           <span class="group job">jobs/</span>
           <ul role="list">
-            <li><span class="period">2027-now</span> ipoque</li>
-            <li><span class="period">2026-27</span> envia TEL</li>
-            <li><span class="period">2025-26</span> CHECK24</li>
+            {jobs.map((entry) => (
+            <li>
+              <span class="period">{formatPeriod(entry.data.start, entry.data.end)}</span> {entry.data.name}
+            </li>
+            ))}
           </ul>
         </li>
         <li>
           <span class="group edu">edu/</span>
           <ul role="list">
-            <li><span class="period">2026-28</span> M.Sc. Uni Leipzig</li>
-            <li><span class="period">2023-26</span> B.Sc. HTWK Leipzig</li>
+            {edu.map((entry) => (
+            <li>
+              <span class="period">{formatPeriod(entry.data.start, entry.data.end)}</span> {entry.data.name}
+            </li>
+            ))}
           </ul>
         </li>
       </ul>
