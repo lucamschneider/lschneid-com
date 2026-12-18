@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import portrait from "../assets/portrait.jpg";
 import Pane from "../components/Pane.astro";
+import { ui } from "../i18n/en.ts";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -133,7 +134,7 @@ import Base from "../layouts/Base.astro";
       <div class="block-head">
         <h3>now</h3>
         <p class="updated">
-          <span class="visually-hidden">updated</span>
+          <span class="visually-hidden">{ui.updated}</span>
           <time datetime="2026-11">nov 2026</time>
         </p>
       </div>

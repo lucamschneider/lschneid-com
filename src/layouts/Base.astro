@@ -2,14 +2,19 @@
 import "../styles/tokens.css";
 import "../styles/global.css";
 import { Font } from "astro:assets";
-import faviconSvg from "../assets/favicon.svg?raw"
+import { execSync } from "node:child_process";
+import faviconSvg from "../assets/favicon.svg?raw";
+import { ui } from "../i18n/en.ts";
 
 interface Props {
 	title: string;
 	description?: string;
 }
 
-const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`
+const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
+
+const commit = execSync("git rev-parse --short HEAD").toString().trim();
+const year = new Date().getFullYear();
 
 const {
 	title,
@@ -39,8 +44,16 @@ const {
         <slot/>
       </main>
       <footer class="status">
-        <span>[j/k] move  [1-4] panel  [?] help</span>
-        <span>theme vga  a1b2c3d  © 2026</span>
+        <p class="keymap">
+          {ui.keymap.map(({key, label}) => (
+          <span><kbd>[{key}]</kbd> {label}</span>
+          ))}
+        </p>
+        <p class="meta">
+          <span>{ui.theme} vga</span>
+          <span>{commit}</span>
+          <span>© {year}</span>
+        </p>
       </footer>
     </div>
   </body>
@@ -81,4 +94,14 @@ const {
     padding-inline: 2ch;
     color: var(--text-muted);
 	}
+
+  .keymap,
+  .meta {
+    display: flex;
+    gap: 2ch;
+  }
+
+  kbd {
+    font: inherit;
+  }
 </style>
