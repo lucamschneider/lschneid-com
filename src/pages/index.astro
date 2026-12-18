@@ -110,15 +110,7 @@ import Base from "../layouts/Base.astro";
   .palette span {
     background: var(--swatch);
   }
-  /*detail: whoami: sections*/
-  .block {
-	  margin-top: 1lh;
-  }
-  .block h3 {
-    width: fit-content;
-    margin-bottom: 0.5lh;
-    border-bottom: 1px solid var(--border-default);
-  }
+  /*detail: whoami: sections (.block and .prose live in global.css)*/
   .block-head {
 	  display: flex;
 	  justify-content: space-between;
@@ -127,12 +119,6 @@ import Base from "../layouts/Base.astro";
   }
   .updated {
     color: var(--text-muted);
-  }
-  .prose {
-    max-width: 72ch;
-  }
-  .prose p + p {
-    margin-top: 1lh;
   }
   .dashes li::before {
     content: "- ";

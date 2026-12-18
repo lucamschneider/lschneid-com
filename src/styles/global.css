@@ -145,3 +145,33 @@ a {
 .name {
 	color: var(--text-strong);
 }
+
+/* section in a detail pane: heading with a short rule under it */
+.block {
+	margin-top: 1lh;
+}
+
+.block h3 {
+	width: fit-content;
+	margin-bottom: 0.5lh;
+	border-bottom: 1px solid var(--border-default);
+}
+
+/* running text: readable line length, blank line between blocks */
+.prose {
+	max-width: 72ch;
+}
+
+.prose > * + * {
+	margin-top: 1lh;
+}
+
+/* markdown lists: "- " as the real list marker, so they stay lists */
+.prose ul {
+	padding-left: 2ch;
+	list-style-type: "- ";
+}
+
+.prose li::marker {
+	color: var(--text-muted);
+}

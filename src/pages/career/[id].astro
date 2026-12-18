@@ -1,0 +1,71 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import Pane from "../../components/Pane.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Base from "../../layouts/Base.astro";
+import { formatRange } from "../../lib/format";
+
+// one page per career entry: /career/<file name>
+export async function getStaticPaths() {
+	const career = await getCollection("career");
+	return career.map((entry) => ({
+		params: { id: entry.id },
+		props: { entry },
+	}));
+}
+
+interface Props {
+	entry: CollectionEntry<"career">;
+}
+
+const { entry } = Astro.props;
+const { kind, name, parent, place, start, end, roles } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base title={`${name} | lschneid.com`}>
+	<Sidebar slot="sidebar" focus={2} current={entry.id} />
+
+	<Pane title={`${kind === "job" ? "jobs" : "edu"}/${entry.id}`}>
+		<p class="name">{name}</p>
+		<dl class="kv facts">
+			{parent && (
+				<>
+					<dt>company</dt>
+					<dd>{parent}</dd>
+				</>
+			)}
+			<dt>place</dt>
+			<dd>{place}</dd>
+			<dt>period</dt>
+			<dd>{formatRange(start, end)}</dd>
+		</dl>
+
+		{roles && (
+			<section class="block">
+				<h3>roles</h3>
+				<dl class="kv">
+					{roles.map((role) => (
+						<>
+							<dt>{formatRange(role.start, role.end)}</dt>
+							<dd>{role.title}</dd>
+						</>
+					))}
+				</dl>
+			</section>
+		)}
+
+		<section class="block">
+			<h3>{kind === "job" ? "what I did" : "notes"}</h3>
+			<div class="prose">
+				<Content />
+			</div>
+		</section>
+	</Pane>
+</Base>
+
+<style>
+	.facts {
+		margin-top: 1lh;
+	}
+</style>
