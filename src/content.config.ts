@@ -53,4 +53,20 @@ const career = defineCollection({
 	}),
 });
 
-export const collections = { career };
+const projects = defineCollection({
+	loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+	schema: z.object({
+		name: z.string(),
+		/** dot colour in the sidebar: green, yellow, grey */
+		status: z.enum(["stable", "wip", "archived"]),
+		/** main language, short form shown in the sidebar ("TS") */
+		lang: z.string(),
+		/** long form for the tooltip ("TypeScript"), if lang is an abbreviation */
+		langLong: z.string().optional(),
+		repo: z.string().url().optional(),
+		/** position in the sidebar, lower comes first */
+		order: z.number().default(100),
+	}),
+});
+
+export const collections = { career, projects };

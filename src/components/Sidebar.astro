@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
+import { ui } from "../i18n/en";
 import { formatPeriod } from "../lib/format";
 import Pane from "./Pane.astro";
 
@@ -15,6 +16,11 @@ const jobs = career
 const edu = career
 	.filter((entry) => entry.data.kind === "edu")
 	.sort(newestFirst);
+
+const projects = (await getCollection("projects")).sort(
+	(a, b) =>
+		a.data.order - b.data.order || a.data.name.localeCompare(b.data.name),
+);
 
 interface Props {
 	focus?: 1 | 2 | 3 | 4;
@@ -73,16 +79,24 @@ const { focus = 1, current } = Astro.props;
       </Pane>
       <Pane title="projects" index={3} focused={focus === 3}>
         <ul role="list" class="projects">
-          <li data-status="stable">
-            <span>cash</span>
-            <span class="visually-hidden">(stable)</span>
-            <span class="lang">C</span>
-          </li>
-          <li data-status="wip">
-            <span>lschneid-com</span>
-            <span class="visually-hidden">(work in progress)</span>
-          <span class="lang"><abbr title="TypeScript">TS</abbr></span>
-          </li>
+          {projects.map((project) => (
+            <li data-status={project.data.status}>
+              <a
+                href={`/projects/${project.id}`}
+                aria-current={project.id === current ? "page" : undefined}
+              >
+                <span>{project.data.name}</span>
+                <span class="visually-hidden">({ui.projects.statusLabel[project.data.status]})</span>
+                <span class="lang">
+                  {project.data.langLong ? (
+                    <abbr title={project.data.langLong}>{project.data.lang}</abbr>
+                  ) : (
+                    project.data.lang
+                  )}
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
       </Pane>
       <Pane title="contact" index={4} focused={focus === 4}>
@@ -104,7 +118,8 @@ const { focus = 1, current } = Astro.props;
 
 <style>
   /*trees*/
-  .tree a {
+  .tree a,
+  .projects a {
     color: inherit;
     text-decoration: none;
   }
@@ -112,7 +127,10 @@ const { focus = 1, current } = Astro.props;
   /* hovered, keyboard-focused or current entry: whole row highlighted */
   .tree li:has(> a:hover),
   .tree li:has(> a:focus-visible),
-  .tree li:has(> a[aria-current="page"]) {
+  .tree li:has(> a[aria-current="page"]),
+  .projects li:has(> a:hover),
+  .projects li:has(> a:focus-visible),
+  .projects li:has(> a[aria-current="page"]) {
     background: var(--selection-bg);
   }
 
@@ -121,7 +139,13 @@ const { focus = 1, current } = Astro.props;
   .tree a:focus-visible,
   .tree a:focus-visible .period,
   .tree a[aria-current="page"],
-  .tree a[aria-current="page"] .period {
+  .tree a[aria-current="page"] .period,
+  .projects a:hover,
+  .projects a:hover .lang,
+  .projects a:focus-visible,
+  .projects a:focus-visible .lang,
+  .projects a[aria-current="page"],
+  .projects a[aria-current="page"] .lang {
     color: var(--selection-fg);
   }
   /*whoami*/
@@ -153,9 +177,14 @@ content: "├─ ";
   abbr {
     text-decoration: none;
   }
+  /* row: status dot | link (name ... lang) */
   .projects li {
     display: grid;
-    grid-template-columns: 2ch 1fr auto;
+    grid-template-columns: 2ch 1fr;
+  }
+  .projects a {
+    display: grid;
+    grid-template-columns: 1fr auto;
   }
   .projects li::before {
     content: "●";

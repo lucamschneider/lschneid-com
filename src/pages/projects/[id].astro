@@ -1,0 +1,85 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import Pane from "../../components/Pane.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import { ui } from "../../i18n/en";
+import Base from "../../layouts/Base.astro";
+
+// one page per project: /projects/<file name>
+export async function getStaticPaths() {
+	const projects = await getCollection("projects");
+	return projects.map((entry) => ({
+		params: { id: entry.id },
+		props: { entry },
+	}));
+}
+
+interface Props {
+	entry: CollectionEntry<"projects">;
+}
+
+const { entry } = Astro.props;
+const { name, status, lang, langLong, repo } = entry.data;
+const t = ui.projects;
+const { Content } = await render(entry);
+---
+
+<Base title={`${name} | lschneid.com`}>
+	<Sidebar slot="sidebar" focus={3} current={entry.id} />
+
+	<Pane title={`projects/${entry.id}`}>
+		<p class="name entry-name">{name}</p>
+
+		<dl class="kv facts">
+			<dt>{t.status}</dt>
+			<dd data-status={status}>{t.statusLabel[status]}</dd>
+			<dt>{t.lang}</dt>
+			<dd>{langLong ?? lang}</dd>
+			{repo && (
+				<>
+					<dt>{t.repo}</dt>
+					<dd>
+						<a class="external" href={repo}>{repo.replace("https://", "")}</a>
+					</dd>
+				</>
+			)}
+		</dl>
+
+		<section class="block">
+			<h3>{t.about}</h3>
+			<div class="prose">
+				<Content />
+			</div>
+		</section>
+	</Pane>
+</Base>
+
+<style>
+	.entry-name {
+		width: fit-content;
+		border-bottom: 1px solid var(--border-default);
+	}
+
+	.facts {
+		margin-top: 1lh;
+	}
+
+	/* status text in the colour of the sidebar dot */
+	[data-status="stable"] {
+		color: var(--status-stable);
+	}
+
+	[data-status="wip"] {
+		color: var(--status-wip);
+	}
+
+	[data-status="archived"] {
+		color: var(--status-archived);
+	}
+
+	.external::after {
+		content: " ↗";
+		content: " ↗" / ", external site";
+		color: var(--text-muted);
+	}
+</style>

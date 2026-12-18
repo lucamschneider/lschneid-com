@@ -23,4 +23,15 @@ export const ui = {
 		timeline: "timeline",
 		bodyTitle: { job: "what I did", edu: "notes" },
 	},
+	projects: {
+		status: "status",
+		lang: "lang",
+		repo: "repo",
+		about: "about",
+		statusLabel: {
+			stable: "stable",
+			wip: "work in progress",
+			archived: "archived",
+		},
+	},
 } as const;
