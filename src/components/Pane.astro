@@ -24,6 +24,9 @@ const id = index !== undefined ? `pane-${index}` : "pane-detail";
   .pane{
     --pane-border: var(--border-default);
     position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0; /* may shrink below its content inside the grid */
     border: 1px solid var(--pane-border);
     border-radius: 0.5ch;
   }
@@ -45,6 +48,11 @@ const id = index !== undefined ? `pane-${index}` : "pane-detail";
     color: var(--pane-border);
   }
   .body{
+    /* fill the pane and scroll inside it; overflow lives here, not on
+       .pane, otherwise the title on the border gets clipped */
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
     padding: 0.5lh 1ch;
   }
 </style>

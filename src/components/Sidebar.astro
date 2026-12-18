@@ -1,0 +1,151 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import { formatPeriod } from "../lib/format";
+import Pane from "./Pane.astro";
+
+type CareerEntry = CollectionEntry<"career">;
+
+const newestFirst = (a: CareerEntry, b: CareerEntry) =>
+	b.data.start.getTime() - a.data.start.getTime();
+
+const career = await getCollection("career");
+const jobs = career
+	.filter((entry) => entry.data.kind === "job")
+	.sort(newestFirst);
+const edu = career
+	.filter((entry) => entry.data.kind === "edu")
+	.sort(newestFirst);
+
+interface Props {
+	focus?: 1 | 2 | 3 | 4;
+}
+const { focus = 1 } = Astro.props;
+---
+
+<Pane title="whoami" index={1} focused={focus === 1}>
+      <p class="name">Luca M. Schneider</p>
+      <p>systems &amp; networks</p>
+      <dl class="kv facts">
+        <dt>study</dt>
+        <dd>M.Sc. CS @ Uni Leipzig</dd>
+        <dt>degree</dt>
+        <dd>B.Sc. CS @ HTWK Leipzig</dd>
+        <dt>work</dt>
+        <dd>NOC @ envia TEL</dd>
+        <dt>base</dt>
+        <dd>Leipzig, DE</dd>
+      </dl>
+      </Pane>
+      <Pane title="career" index={2} focused={focus === 2}>
+      <ul role="list" class="tree">
+        <li>
+          <span class="group job">jobs/</span>
+          <ul role="list">
+            {jobs.map((entry) => (
+            <li>
+              <span class="period">{formatPeriod(entry.data.start, entry.data.end)}</span> {entry.data.name}
+            </li>
+            ))}
+          </ul>
+        </li>
+        <li>
+          <span class="group edu">edu/</span>
+          <ul role="list">
+            {edu.map((entry) => (
+            <li>
+              <span class="period">{formatPeriod(entry.data.start, entry.data.end)}</span> {entry.data.name}
+            </li>
+            ))}
+          </ul>
+        </li>
+      </ul>
+      </Pane>
+      <Pane title="projects" index={3} focused={focus === 3}>
+        <ul role="list" class="projects">
+          <li data-status="stable">
+            <span>cash</span>
+            <span class="visually-hidden">(stable)</span>
+            <span class="lang">C</span>
+          </li>
+          <li data-status="wip">
+            <span>lschneid-com</span>
+            <span class="visually-hidden">(work in progress)</span>
+          <span class="lang"><abbr title="TypeScript">TS</abbr></span>
+          </li>
+        </ul>
+      </Pane>
+      <Pane title="contact" index={4} focused={focus === 4}>
+        <dl class="kv">
+          <dt>github</dt>
+          <dd>
+            <a class="external" href="https://github.com/lucamschneider">lucamschneider</a>
+          </dd>
+          <dt>linkedin</dt>
+          <dd>
+            <a class="external" href="https://www.linkedin.com/in/lucamarlonschneider">lucamarlonschneider</a>
+          </dd>
+          <dt>mail</dt>
+          <dd>
+            <a href="mailto:contact@lschneid.com">contact@lschneid.com</a>
+          </dd>
+        </dl>
+      </Pane>
+
+<style>
+  /*whoami*/
+  .facts {
+    margin-top: 1lh;
+  }
+  /*career*/
+  .tree ul > li::before{
+content: "├─ ";
+    content: "├─ " / "";
+    color: var(--border-default);
+  }
+  .tree ul > li:last-child::before{
+    content: "└─ ";
+    content: "└─ " / "";
+  }
+  .job{
+    color: var(--category-job);
+  }
+  .edu{
+    color: var(--category-edu);
+  }
+  .period{
+    display: inline-block;
+    min-width: 8ch;
+    color: var(--text-muted);
+  }
+  /*projects*/
+  abbr {
+    text-decoration: none;
+  }
+  .projects li {
+    display: grid;
+    grid-template-columns: 2ch 1fr auto;
+  }
+  .projects li::before {
+    content: "●";
+    content: "●" / "";
+    color: var(--status-color);
+  }
+  .projects li[data-status="stable"] {
+    --status-color: var(--status-stable);
+  }
+  .projects li[data-status="wip"] {
+    --status-color: var(--status-wip);
+  }
+  .projects li[data-status="archived"] {
+    --status-color: var(--status-archived);
+  }
+  .lang {
+    color: var(--text-muted);
+  }
+  /*contact*/
+  .external::after {
+    content: " ↗";
+    content: " ↗" / ", external site";
+    color: var(--text-muted);
+  }
+</style>
