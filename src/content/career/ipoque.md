@@ -1,11 +1,11 @@
 ---
 
 kind: job
-name: ipoque 
-parent: rohde & schwarz
+name: ipoque
+parent: Rohde & Schwarz
 place: Leipzig, DE
 start: 2027-01
-roles: 
+roles:
     - title: working student
       start: 2027-01
 ---

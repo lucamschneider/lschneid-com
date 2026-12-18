@@ -7,7 +7,7 @@ const career = defineCollection({
 	schema: z.object({
 		kind: z.enum(["job", "edu"]),
 		name: z.string(),
-    parent: z.string(),
+		parent: z.string().optional(),
 		place: z.string(),
 		start: z.coerce.date(),
 		end: z.coerce.date().optional(),
